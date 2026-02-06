@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daya Jasud | Digital Card</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  background:#000;
+}
+
+/* BACKGROUND IMAGE – MORE VISIBLE */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('bg.jpeg') center/cover no-repeat;
+  filter:blur(1px) brightness(1.08) saturate(1.25);
+  z-index:-3;
+}
+
+/* WATER GLASS FLOW */
+body::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(135,206,235,0.45), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(173,216,230,0.35), transparent 45%),
+    linear-gradient(120deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  background-size:200% 200%;
+  animation:water 18s ease-in-out infinite;
+  z-index:-2;
+}
+
+@keyframes water{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* CARD */
+.card{
+  width:380px;
+  padding:36px;
+  border-radius:34px;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(14px);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.55),
+    inset 0 2px 6px rgba(255,255,255,0.6),
+    0 0 25px rgba(135,206,235,0.35);
+  border:1px solid rgba(255,255,255,0.45);
+  text-align:center;
+  position:relative;
+}
+
+/* NEON EDGE */
+.card::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  background:linear-gradient(
+    120deg,
+    rgba(135,206,235,0.6),
+    rgba(173,216,230,0.4),
+    rgba(255,255,255,0.2)
+  );
+  filter:blur(18px);
+  opacity:0.7;
+  z-index:-1;
+}
+
+/* PROFILE */
+.profile{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid rgba(255,255,255,0.95);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,0.45),
+    0 0 18px rgba(173,216,230,0.5);
+}
+
+/* TEXT */
+h2{
+  margin:16px 0 6px;
+  color:#eaf7ff;
+}
+.bio{
+  font-weight:600;
+  color:#dff3ff;
+  margin-bottom:28px;
+}
+
+/* ICON BUTTONS */
+.links{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.links a{
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  border-radius:22px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    inset 0 2px 6px rgba(255,255,255,0.7),
+    0 18px 35px rgba(0,0,0,0.45);
+  position:relative;
+  overflow:hidden;
+  transition:0.35s ease;
+}
+
+.links a:hover{
+  transform:scale(1.18);
+}
+
+/* RIPPLE EFFECT */
+.links a::after{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+  transform:scale(0);
+  opacity:0;
+}
+
+.links a:active::after{
+  animation:ripple 0.6s ease-out;
+}
+
+@keyframes ripple{
+  0%{transform:scale(1);opacity:0.6;}
+  100%{transform:scale(25);opacity:0;}
+}
+
+/* ICON COLORS + GLOW */
+.instagram i{
+  background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 10px #dd2a7b);
+}
+.whatsapp i{
+  color:#25D366;
+  filter:drop-shadow(0 0 10px #25D366);
+}
+.call i{
+  color:#4dabff;
+  filter:drop-shadow(0 0 10px #4dabff);
+}
+.email i{
+  color:#ff5c5c;
+  filter:drop-shadow(0 0 10px #ff5c5c);
+}
+.contact i{
+  color:#5ee7ff;
+  filter:drop-shadow(0 0 10px #5ee7ff);
+}
+
+footer{
+  margin-top:22px;
+  font-size:12px;
+  color:#dff3ff;
+  opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img src="profile.jpeg" class="profile">
+
+<h2>Daya Jasud</h2>
+<div class="bio">Just being DJ 😎🔥</div>
+
+<div class="links">
+  <a class="instagram" href="https://www.instagram.com/jasuddaya" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a class="whatsapp" href="https://wa.me/919591827598" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a class="call" href="tel:+919591827598"><i class="fas fa-phone"></i></a>
+  <a class="email" href="mailto:dayajasud07@gmail.com"><i class="fas fa-envelope"></i></a>
+  <a class="contact" href="daya.vcf" download><i class="fas fa-user-plus"></i></a>
+</div>
+
+<footer>Touch • Glow • Flow</footer>
+
+</div>
+
+<script>
+/* GLASS TOUCH SOUND */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playClick(){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.value = 520;
+  gain.gain.value = 0.03;
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.08);
+}
+
+document.querySelectorAll(".links a").forEach(btn=>{
+  btn.addEventListener("click",playClick);
+});
+</script>
+
+</body>
+</html>
+
